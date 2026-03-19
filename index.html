@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Day ✿</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink-deep: #c9637a;
+    --pink-mid: #e891a3;
+    --pink-soft: #f5c6d0;
+    --pink-pale: #fdf0f3;
+    --pink-blush: #fce8ed;
+    --cream: #fff9f5;
+    --text-dark: #3d2229;
+    --text-mid: #7a4a55;
+    --text-light: #b07a85;
+    --white: #ffffff;
+    --shadow: 0 4px 24px rgba(201,99,122,0.10);
+    --shadow-soft: 0 2px 12px rgba(201,99,122,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  /* Background decoration */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -120px; right: -120px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--pink-soft) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -80px; left: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--pink-mid) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.2;
+  }
+
+  .header {
+    background: linear-gradient(135deg, var(--pink-deep) 0%, var(--pink-mid) 100%);
+    color: white;
+    padding: 36px 40px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '✿ ✾ ✿';
+    position: absolute;
+    right: 40px; bottom: 14px;
+    font-size: 1.5rem;
+    opacity: 0.25;
+    letter-spacing: 10px;
+  }
+  .header-date {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 4px;
+  }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .header-sub {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin-top: 6px;
+  }
+
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    height: 6px;
+    margin-top: 18px;
+    overflow: hidden;
+    width: 260px;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: white;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+  }
+  .progress-label {
+    font-size: 0.75rem;
+    opacity: 0.7;
+    margin-top: 5px;
+  }
+
+  .main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Time sections */
+  .section {
+    margin-bottom: 28px;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+  }
+  .section:nth-child(1) { animation-delay: 0.05s; }
+  .section:nth-child(2) { animation-delay: 0.12s; }
+  .section:nth-child(3) { animation-delay: 0.19s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 24px 14px;
+    border-bottom: 1.5px solid var(--pink-pale);
+  }
+  .section-icon {
+    font-size: 1.3rem;
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .morning .section-icon { background: #fde8d3; }
+  .midday  .section-icon { background: #fce8ed; }
+  .evening .section-icon { background: #e8f0fd; }
+
+  .section-label {
+    flex: 1;
+  }
+  .section-time {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 1px;
+  }
+  .section-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+  .section-count {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-light);
+    background: var(--pink-pale);
+    border-radius: 20px;
+    padding: 3px 10px;
+  }
+
+  /* Category groups */
+  .category {
+    padding: 0 24px 4px;
+  }
+  .category:last-child { padding-bottom: 16px; }
+  .category-title {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--pink-mid);
+    padding: 14px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .category-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--pink-soft);
+    opacity: 0.6;
+  }
+
+  /* Tasks */
+  .task-list { list-style: none; }
+  .task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--pink-pale);
+    transition: background 0.15s;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .task-item:last-child { border-bottom: none; }
+  .task-item:hover { background: var(--pink-blush); padding-left: 6px; padding-right: 6px; margin: 0 -6px; }
+
+  /* Custom checkbox */
+  .task-check {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 22px; height: 22px;
+    border: 2px solid var(--pink-mid);
+    border-radius: 7px;
+    flex-shrink: 0;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+    background: white;
+  }
+  .task-check:checked {
+    background: var(--pink-deep);
+    border-color: var(--pink-deep);
+  }
+  .task-check:checked::after {
+    content: '';
+    position: absolute;
+    top: 3px; left: 6px;
+    width: 6px; height: 10px;
+    border: 2.5px solid white;
+    border-top: none; border-left: none;
+    transform: rotate(45deg);
+  }
+  .task-check:hover:not(:checked) {
+    border-color: var(--pink-deep);
+    background: var(--pink-blush);
+  }
+
+  .task-text {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--text-dark);
+    flex: 1;
+    transition: all 0.2s;
+    line-height: 1.35;
+  }
+  .task-item:has(.task-check:checked) .task-text {
+    text-decoration: line-through;
+    color: var(--text-light);
+  }
+
+  /* Add task */
+  .add-task-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 24px 16px;
+  }
+  .add-input {
+    flex: 1;
+    border: 1.5px solid var(--pink-soft);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-dark);
+    background: var(--pink-pale);
+    outline: none;
+    transition: border 0.2s;
+  }
+  .add-input::placeholder { color: var(--text-light); }
+  .add-input:focus { border-color: var(--pink-mid); background: white; }
+  .add-btn {
+    background: var(--pink-deep);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    width: 34px; height: 34px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .add-btn:hover { background: var(--pink-mid); transform: scale(1.08); }
+
+  /* Reset button */
+  .footer-actions {
+    text-align: center;
+    margin-top: 8px;
+    padding-bottom: 8px;
+  }
+  .reset-btn {
+    background: none;
+    border: 1.5px solid var(--pink-soft);
+    color: var(--text-light);
+    border-radius: 30px;
+    padding: 9px 26px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .reset-btn:hover { border-color: var(--pink-deep); color: var(--pink-deep); background: var(--pink-blush); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--pink-soft); border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-date" id="headerDate"></div>
+  <div class="header-title">My Day ✿</div>
+  <div class="header-sub">You've got this, lovely.</div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+  </div>
+  <div class="progress-label" id="progressLabel">0 of 0 tasks done</div>
+</div>
+
+<div class="main" id="main"></div>
+
+<script>
+const DATA = [
+  {
+    id: 'morning',
+    time: 'Morning · 6am – 12pm',
+    name: 'Rise & Recharge',
+    icon: '🌸',
+    cls: 'morning',
+    categories: [
+      {
+        name: 'Starting Out',
+        tasks: ['Wake up & stretch', 'Drink a glass of water', 'Make bed', 'Morning skincare']
+      },
+      {
+        name: 'Breaks',
+        tasks: ['5-min breathing / meditation', 'Step outside for fresh air', 'Enjoy a slow coffee or tea']
+      }
+    ]
+  },
+  {
+    id: 'midday',
+    time: 'Midday · 12pm – 5pm',
+    name: 'Power Hours',
+    icon: '🌺',
+    cls: 'midday',
+    categories: [
+      {
+        name: 'Important Tasks',
+        tasks: ['Review top 3 priorities', 'Work on main project', 'Answer important messages']
+      },
+      {
+        name: 'Work',
+        tasks: ['Check emails & calendar', 'Team sync or focus block', 'Document progress']
+      },
+      {
+        name: 'Learning',
+        tasks: ['Read or listen for 20 mins', 'Practice a skill or course', 'Note key takeaways']
+      }
+    ]
+  },
+  {
+    id: 'evening',
+    time: 'Evening · 5pm – 10pm',
+    name: 'Wind Down',
+    icon: '🌙',
+    cls: 'evening',
+    categories: [
+      {
+        name: 'Chores',
+        tasks: ['Tidy up living space', 'Do laundry or dishes', 'Prep for tomorrow']
+      },
+      {
+        name: 'Self Care',
+        tasks: ['Move your body / walk', 'Cook or eat a nourishing meal', 'Journal or reflect', 'Screen-free wind down']
+      }
+    ]
+  }
+];
+
+// State
+let state = JSON.parse(localStorage.getItem('myDayState') || '{}');
+
+function save() {
+  localStorage.setItem('myDayState', JSON.stringify(state));
+}
+
+function getKey(sectionId, catName, taskText) {
+  return `${sectionId}__${catName}__${taskText}`;
+}
+
+function setDate() {
+  const now = new Date();
+  const opts = { weekday: 'long', month: 'long', day: 'numeric' };
+  document.getElementById('headerDate').textContent = now.toLocaleDateString('en-US', opts);
+}
+
+function updateProgress() {
+  let total = 0, done = 0;
+  DATA.forEach(s => s.categories.forEach(c => {
+    const tasks = state[`tasks_${s.id}_${c.name}`] || c.tasks;
+    tasks.forEach(t => {
+      total++;
+      if (state[getKey(s.id, c.name, t)]) done++;
+    });
+  }));
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${done} of ${total} tasks done`;
+}
+
+function updateSectionCount(sectionId) {
+  const section = DATA.find(s => s.id === sectionId);
+  let total = 0, done = 0;
+  section.categories.forEach(c => {
+    const tasks = state[`tasks_${sectionId}_${c.name}`] || c.tasks;
+    tasks.forEach(t => {
+      total++;
+      if (state[getKey(sectionId, c.name, t)]) done++;
+    });
+  });
+  const el = document.getElementById(`count_${sectionId}`);
+  if (el) el.textContent = `${done}/${total}`;
+}
+
+function renderTask(sectionId, catName, taskText) {
+  const key = getKey(sectionId, catName, taskText);
+  const li = document.createElement('li');
+  li.className = 'task-item';
+
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.className = 'task-check';
+  cb.checked = !!state[key];
+  cb.addEventListener('change', () => {
+    state[key] = cb.checked;
+    save();
+    updateProgress();
+    updateSectionCount(sectionId);
+  });
+
+  const span = document.createElement('span');
+  span.className = 'task-text';
+  span.textContent = taskText;
+
+  li.addEventListener('click', (e) => {
+    if (e.target !== cb) cb.click();
+  });
+
+  li.appendChild(cb);
+  li.appendChild(span);
+  return li;
+}
+
+function render() {
+  const main = document.getElementById('main');
+  main.innerHTML = '';
+
+  DATA.forEach(section => {
+    const card = document.createElement('div');
+    card.className = `section ${section.cls}`;
+    card.id = `section_${section.id}`;
+
+    // Header
+    const hdr = document.createElement('div');
+    hdr.className = 'section-header';
+    hdr.innerHTML = `
+      <div class="section-icon">${section.icon}</div>
+      <div class="section-label">
+        <div class="section-time">${section.time}</div>
+        <div class="section-name">${section.name}</div>
+      </div>
+      <div class="section-count" id="count_${section.id}">0/0</div>
+    `;
+    card.appendChild(hdr);
+
+    // Categories
+    section.categories.forEach(cat => {
+      const catDiv = document.createElement('div');
+      catDiv.className = 'category';
+
+      const catTitle = document.createElement('div');
+      catTitle.className = 'category-title';
+      catTitle.textContent = cat.name;
+      catDiv.appendChild(catTitle);
+
+      const ul = document.createElement('ul');
+      ul.className = 'task-list';
+      ul.id = `list_${section.id}_${cat.name}`;
+
+      const tasks = state[`tasks_${section.id}_${cat.name}`] || cat.tasks;
+      tasks.forEach(t => ul.appendChild(renderTask(section.id, cat.name, t)));
+
+      catDiv.appendChild(ul);
+
+      // Add task row
+      const addRow = document.createElement('div');
+      addRow.className = 'add-task-row';
+      const input = document.createElement('input');
+      input.className = 'add-input';
+      input.type = 'text';
+      input.placeholder = `Add to ${cat.name}…`;
+      const btn = document.createElement('button');
+      btn.className = 'add-btn';
+      btn.textContent = '+';
+      btn.title = 'Add task';
+
+      function addTask() {
+        const val = input.value.trim();
+        if (!val) return;
+        const key = `tasks_${section.id}_${cat.name}`;
+        const existing = state[key] || cat.tasks.slice();
+        existing.push(val);
+        state[key] = existing;
+        save();
+        ul.appendChild(renderTask(section.id, cat.name, val));
+        input.value = '';
+        updateProgress();
+        updateSectionCount(section.id);
+      }
+
+      btn.addEventListener('click', addTask);
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') addTask(); });
+
+      addRow.appendChild(input);
+      addRow.appendChild(btn);
+      catDiv.appendChild(addRow);
+      card.appendChild(catDiv);
+    });
+
+    main.appendChild(card);
+    updateSectionCount(section.id);
+  });
+
+  // Footer reset
+  const footer = document.createElement('div');
+  footer.className = 'footer-actions';
+  const resetBtn = document.createElement('button');
+  resetBtn.className = 'reset-btn';
+  resetBtn.textContent = '✦ Reset All Tasks';
+  resetBtn.addEventListener('click', () => {
+    if (confirm('Reset all checkboxes for today?')) {
+      // Only clear checkbox states, keep custom tasks
+      Object.keys(state).forEach(k => {
+        if (!k.startsWith('tasks_')) delete state[k];
+      });
+      save();
+      render();
+      updateProgress();
+    }
+  });
+  footer.appendChild(resetBtn);
+  main.appendChild(footer);
+
+  updateProgress();
+}
+
+setDate();
+render();
+</script>
+</body>
+</html>
